@@ -9,6 +9,7 @@ async function copyToClipboard(url) {
     alert("copied to clipboard")
   } catch (err) {
     console.error('Failed to copy text: ', err);
+    alert("Failed to copy url, " + full_url)
   }
 }
 

@@ -2,6 +2,10 @@ document.addEventListener("DOMContentLoaded", () => {
   GetMovies();
 });
 
+// TODO: Add Search Functionality
+// TODO: Add Support for TV Shows
+// TODO: Add Support for Anime for both sub and dub
+
 async function copyToClipboard(url) {
   try {
     var full_url  = "https://cdn.lunalu.xyz" + url;

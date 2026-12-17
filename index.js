@@ -1,0 +1,57 @@
+document.addEventListener("DOMContentLoaded", () => {
+  GetMovies();
+});
+
+async function copyToClipboard(url) {
+  try {
+    var full_url  = "https://cdn.lunalu.xyz" + url;
+    await navigator.clipboard.writeText(full_url);
+    alert("copied to clipboard")
+  } catch (err) {
+    console.error('Failed to copy text: ', err);
+  }
+}
+
+async function GetMovies() {
+  const grid = document.getElementById('grid');
+  fetch('https://db.lunaflix.net/?get=movies')
+    .then(response => response.json())
+    .then(data => {
+      data.forEach((item) => {
+
+        const movie = document.createElement('div');
+        movie.classList.add("movie");
+
+
+        const movie_cover = document.createElement('img');
+        movie_cover.src = "https://cdn.lunalu.xyz/J/CO/" + item.cover_id + ".jpeg";
+
+
+        var movie_title = document.createElement('h1');
+        movie_title.innerText = item.name;
+        movie.addEventListener('click', async () => {
+          await copyToClipboard(item.url);
+        })
+
+        movie.appendChild(movie_cover);
+        movie.appendChild(movie_title);
+        grid.appendChild(movie);
+
+        /*
+
+          Template
+           <div class="movie">
+              <img src="https://cdn.lunalu.xyz/J/CO/771.jpeg">
+              <h1>Title</H1>
+          </div>
+
+        */
+
+
+      })
+    })
+    .catch(error => console.error('Error:', error));
+}
+
+
+

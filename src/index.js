@@ -20,7 +20,7 @@ async function copyToClipboard(url) {
 
 async function GetMovies() {
   const grid = document.getElementById('grid');
-  fetch('https://db.lunaflix.net/?get=movies')
+  fetch('https://db.lunaflix.net/?get=movies&p=0')
     .then(response => response.json())
     .then(data => {
       data.forEach((item) => {

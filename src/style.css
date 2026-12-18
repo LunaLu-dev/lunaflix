@@ -12,6 +12,32 @@
   color: #fff;
 }
 
+.search-input{
+  width: 85vw;
+  margin-left: 5vw;
+  margin-right: 5vw;
+  height: 40px;
+  border-style: solid;
+  border-width: 2px;
+  background-color: #2c2b2b;
+  color: #fff;
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  font-size: 24px;
+}
+
+.search_btn{
+  height: 40px;
+  width: 40px;
+  background-color: #2c2b2b;
+  border-radius: 5px;
+  border-style: solid;
+  border-width: 2px;
+  position: absolute;
+  right: 5vw;
+  top: 10px;
+}
+
 body{
   background-color: #1c1b1b;
 }

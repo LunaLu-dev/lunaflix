@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" xmlns="http://www.w3.org/1999/html" xmlns="http://www.w3.org/1999/html">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LunaFlix</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="index.js"></script>
+
+</head>
+
+<body>
+
+<input class="search-input" type="text" placeholder="Search..." id="search"/>
+<button class="search_btn" onClick="SearchMovies()"><img src="../icons/search.svg" style="height: 100%; width: 100%;"/></button>
+
+<div class="grid" id="grid">
+
+</div>
+
+<div class="page_sw">
+  <img class="pg_sw_ar" src="../icons/back.svg" onclick="Back()"/>
+  <h1 id="page_id">page 1</h1>
+  <img class="pg_sw_ar" src="../icons/forward.svg" onclick="Forward()"/>
+</div>
+
+</body>
+
+</html>

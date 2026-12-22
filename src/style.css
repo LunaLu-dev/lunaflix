@@ -65,3 +65,14 @@ body{
 .movie > img {
   width: 200px;
 }
+
+.page_sw{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pg_sw_ar{
+  width: 50px;
+  cursor: pointer;
+}

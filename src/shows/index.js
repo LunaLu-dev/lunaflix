@@ -33,7 +33,7 @@ function Back(){
 
 async function GetShows(page) {
   const grid = document.getElementById('grid');
-  const call = "https://db.lunaflix.net/?get=movies&p=" + page;
+  const call = "https://db.lunaflix.net?get=shows&p=" + page;
   grid.innerHTML = '';
   fetch(call)
     .then(response => response.json())
@@ -45,7 +45,107 @@ async function GetShows(page) {
 
 
         const movie_cover = document.createElement('img');
-        movie_cover.src = "https://cdn.lunalu.xyz/J/CO/" + item.cover_id + ".jpeg";
+        movie_cover.src = "https://cdn.lunalu.xyz/J/CO/show/" + item.cover_id + ".jpeg";
+
+
+        var movie_title = document.createElement('h1');
+        movie_title.innerText = item.name;
+        movie.addEventListener('click', async () => {
+          await GetSeasons(item.cover_id);
+        })
+
+        movie.appendChild(movie_cover);
+        movie.appendChild(movie_title);
+        grid.appendChild(movie);
+      })
+    })
+    .catch(error => console.error('Error:', error));
+}
+
+async function GetSeasons(show_id) {
+  const grid = document.getElementById('grid');
+  const call = "https://db.lunaflix.net?get=seasons&show=" + show_id;
+  grid.innerHTML = '';
+  fetch(call)
+    .then(response => response.json())
+    .then(data => {
+      data.forEach((item) => {
+
+        const movie = document.createElement('div');
+        movie.classList.add("movie");
+
+
+        const movie_cover = document.createElement('img');
+        movie_cover.src = "https://cdn.lunalu.xyz/J/CO/show/" + item.show_id + "/" + item.cover_id + ".jpeg";
+
+
+        var movie_title = document.createElement('h1');
+        movie_title.innerText = item.name;
+        movie.addEventListener('click', async () => {
+          await GetEpisodes(item.show_id, "/J/S/" + item.show_id + "/" + item.cover_id + "/", item.episodes);
+        })
+
+        movie.appendChild(movie_cover);
+        movie.appendChild(movie_title);
+        grid.appendChild(movie);
+
+        /*
+
+          Template
+           <div class="movie">
+              <img src="https://cdn.lunalu.xyz/J/CO/771.jpeg">
+              <h1>Title</H1>
+          </div>
+
+        */
+
+
+      })
+    })
+    .catch(error => console.error('Error:', error));
+}
+
+async function GetEpisodes(show_id, url, e) {
+  const grid = document.getElementById('grid');
+  console.log(show_id);
+  console.log(url);
+  grid.innerHTML = '';
+
+  for (let i = 0; i < e; i++) {
+    const movie = document.createElement('div');
+    movie.classList.add("movie");
+
+    let ep = i + 1;
+
+
+    const movie_cover = document.createElement('img');
+    movie_cover.src = "https://cdn.lunalu.xyz/J/CO/show/" + show_id + ".jpeg";
+
+
+    var movie_title = document.createElement('h1');
+    movie_title.innerText = "Episode " + ep;
+    movie.addEventListener('click', async () => {
+      await copyToClipboard(url + ep + ".mp4");
+    })
+
+    movie.appendChild(movie_cover);
+    movie.appendChild(movie_title);
+    grid.appendChild(movie);
+
+  }
+
+
+  /*fetch(call)
+    .then(response => response.json())
+    .then(data => {
+      data.forEach((item) => {
+
+        const movie = document.createElement('div');
+        movie.classList.add("movie");
+
+
+        const movie_cover = document.createElement('img');
+        movie_cover.src = "https://cdn.lunalu.xyz/J/CO/show/" + item.show_id + "/" + item.cover_id + ".jpeg";
 
 
         var movie_title = document.createElement('h1');
@@ -68,10 +168,10 @@ async function GetShows(page) {
 
         */
 
-
+/*
       })
     })
-    .catch(error => console.error('Error:', error));
+    .catch(error => console.error('Error:', error));*/
 }
 
 async function SearchMovies() {
